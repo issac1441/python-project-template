@@ -76,11 +76,36 @@ indent-width = 4
 target-version = "py<PYTHON_VERSION_SHORT>"
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I", "UP", "B", "W", "ANN", "C4", "SIM", "RUF", "PT", "D"]
-ignore = []
+select = [
+    "E",    # pycodestyle errors (E501 ignored below — ruff format handles line length)
+    "F",    # unused imports/variables and name errors
+    "I",    # import ordering and grouping rules
+    "UP",   # pyupgrade: modernise syntax to Python 3.11+
+    "B",    # flake8-bugbear: common bug patterns and suspicious code
+    "W",    # pycodestyle warnings
+    "ANN",  # flake8-annotations: type-hinting and annotation rules
+    "C4",   # flake8-comprehensions: improve list/set/dict comprehensions
+    "SIM",  # flake8-simplify: simplify overly complex code constructs
+    "RUF",  # Ruff-specific rules: performance, style, and consistency
+    "FA",   # flake8-future-annotations: require `from __future__ import annotations`
+    "A",    # flake8-builtins: avoid shadowing Python builtins (file→file_path, id→item_id)
+    "PGH",  # pygrep-hooks: enforce specific rule codes in noqa directives
+    "TC",   # flake8-type-checking: move type-only imports behind TYPE_CHECKING guard
+    "N",    # pep8-naming: enforce PEP 8 naming conventions
+    "S",    # flake8-bandit: security-oriented checks
+    "T20",  # flake8-print: flag print/pprint statements
+    "LOG",  # flake8-logging: enforce logging best practices
+    "PERF", # perflint: flag performance anti-patterns
+    "PIE",  # flake8-pie: miscellaneous lints for cleaner code
+    "FURB", # refurb: modernise Python idioms
+    "PT",  # pytest tests style and best practices
+    "D",   # pydocstyle: docstring style and content checks
+]
+ignore = [
+    "E501",  # Line too long (handled by ruff format)
+    "N815",  # mixed-case-variable-in-class-scope: Pydantic models matching external API field names (topK, fileId, etc.)
+]
 fixable = ["ALL"]
-unfixable = []
-dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [tool.ruff.format]
 quote-style = "double"
@@ -89,6 +114,15 @@ skip-magic-trailing-comma = false
 line-ending = "auto"
 docstring-code-format = true
 docstring-code-line-length = "dynamic"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",   # assert is fine in tests
+    "ANN",    # don't require type annotations in tests
+    "T20",    # print is fine in tests
+    "PT011",  # don't require match= in pytest.raises
+]
+"__init__.py" = ["F401"]  # re-exports in __init__.py
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
