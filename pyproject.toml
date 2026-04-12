@@ -106,8 +106,6 @@ ignore = [
     "N815",  # mixed-case-variable-in-class-scope: Pydantic models matching external API field names (topK, fileId, etc.)
 ]
 fixable = ["ALL"]
-unfixable = []
-dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [tool.ruff.format]
 quote-style = "double"
