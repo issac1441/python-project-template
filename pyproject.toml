@@ -117,6 +117,15 @@ line-ending = "auto"
 docstring-code-format = true
 docstring-code-line-length = "dynamic"
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",   # assert is fine in tests
+    "ANN",    # don't require type annotations in tests
+    "T20",    # print is fine in tests
+    "PT011",  # don't require match= in pytest.raises
+]
+"__init__.py" = ["F401"]  # re-exports in __init__.py
+
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
